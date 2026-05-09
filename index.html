@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Niladri Shekhar Roy — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#080808;--surface:#111;--accent:#e8ff00;--accent2:#ff4d00;
+  --accent3:#00cfff;--text:#f0f0f0;--muted:#555;--border:#1e1e1e;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Space Mono',monospace;overflow-x:hidden;cursor:none;}
+
+.cursor{width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:difference;transition:transform .08s;}
+.cursor-ring{width:32px;height:32px;border:1px solid var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;mix-blend-mode:difference;transition:transform .14s;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;background:rgba(8,8,8,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--accent);letter-spacing:-.02em;}
+.nav-links{display:flex;gap:1.6rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3rem 5rem;position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(232,255,0,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(232,255,0,.03) 1px,transparent 1px);background-size:55px 55px;animation:gridMove 25s linear infinite;}
+@keyframes gridMove{0%{background-position:0 0;}100%{background-position:55px 55px;}}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);margin-bottom:1.4rem;opacity:0;animation:fadeUp .7s .2s forwards;}
+.hero-badge::before{content:'';display:block;width:20px;height:1px;background:var(--accent2);}
+.hero-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,9vw,9rem);line-height:.88;letter-spacing:-.04em;margin-bottom:2rem;opacity:0;animation:fadeUp .8s .4s forwards;}
+.hero-name .acc{color:var(--accent);}
+.hero-name .dim{color:#2a2a2a;}
+.hero-sub{display:flex;align-items:center;gap:2rem;opacity:0;animation:fadeUp .8s .6s forwards;flex-wrap:wrap;}
+.hero-desc{font-size:.77rem;color:var(--muted);max-width:380px;line-height:1.95;}
+.hero-divider{width:1px;height:50px;background:linear-gradient(var(--border),transparent);}
+.hero-meta{display:flex;flex-direction:column;gap:.5rem;}
+.hero-meta-item{font-size:.63rem;color:var(--muted);}
+.hero-meta-item strong{font-family:'Syne',sans-serif;font-weight:700;color:var(--text);display:block;font-size:.75rem;}
+.hero-scroll{position:absolute;right:3rem;bottom:5rem;writing-mode:vertical-rl;font-size:.57rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.7rem;opacity:0;animation:fadeUp 1s 1s forwards;}
+.hero-scroll::after{content:'';display:block;width:1px;height:55px;background:linear-gradient(var(--accent),transparent);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+section{padding:7rem 3rem;border-top:1px solid var(--border);}
+.section-label{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent2);margin-bottom:.8rem;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:800;letter-spacing:-.03em;margin-bottom:3.5rem;line-height:1;}
+.section-title .acc{color:var(--accent);}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ABOUT */
+#about .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.about-text p{font-size:.8rem;line-height:2;color:#999;margin-bottom:1.2rem;}
+.about-contact-info{margin-top:1.5rem;display:flex;flex-direction:column;gap:.5rem;}
+.about-contact-row{display:flex;align-items:center;gap:.8rem;font-size:.7rem;color:var(--muted);}
+.about-contact-row span{color:var(--accent);font-size:.8rem;}
+.about-contact-row a{color:var(--muted);text-decoration:none;transition:color .2s;}
+.about-contact-row a:hover{color:var(--accent);}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.stat-box{border:1px solid var(--border);padding:1.6rem 1.4rem;position:relative;overflow:hidden;transition:border-color .3s;}
+.stat-box::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .3s;}
+.stat-box:hover{border-color:var(--accent);}
+.stat-box:hover::before{transform:scaleY(1);}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:.3rem;}
+.stat-label{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+
+/* EXPERIENCE */
+#experience .exp-card{border:1px solid var(--border);padding:2.2rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;}
+#experience .exp-card:hover{border-color:var(--accent3);transform:translateY(-4px);}
+#experience .exp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent3);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+#experience .exp-card:hover::before{transform:scaleX(1);}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;}
+.exp-role{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--accent3);}
+.exp-duration{font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:.28rem .75rem;border:1px solid var(--border);}
+.exp-company{font-size:.78rem;color:#888;margin-bottom:1rem;}
+.exp-desc{font-size:.75rem;color:var(--muted);line-height:1.85;}
+
+/* EDUCATION */
+#education .edu-timeline{position:relative;padding-left:2.5rem;}
+#education .edu-timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent),var(--accent2) 50%,var(--accent3) 80%,var(--border));}
+.edu-item{position:relative;margin-bottom:2.8rem;}
+.edu-item:last-child{margin-bottom:0;}
+.edu-dot{position:absolute;left:-2.5rem;top:.4rem;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);transform:translateX(-6px);transition:background .3s,transform .3s;}
+.edu-item:nth-child(2) .edu-dot{border-color:var(--accent2);}
+.edu-item:nth-child(3) .edu-dot{border-color:var(--accent3);}
+.edu-item:nth-child(4) .edu-dot{border-color:var(--muted);}
+.edu-item:hover .edu-dot{transform:translateX(-6px) scale(1.3);}
+.edu-item:nth-child(1):hover .edu-dot{background:var(--accent);}
+.edu-item:nth-child(2):hover .edu-dot{background:var(--accent2);}
+.edu-item:nth-child(3):hover .edu-dot{background:var(--accent3);}
+.edu-item:nth-child(4):hover .edu-dot{background:var(--muted);}
+.edu-card{border:1px solid var(--border);padding:1.8rem 2rem;transition:border-color .3s,transform .3s;position:relative;overflow:hidden;}
+.edu-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.edu-item:nth-child(1) .edu-card::before{background:var(--accent);}
+.edu-item:nth-child(2) .edu-card::before{background:var(--accent2);}
+.edu-item:nth-child(3) .edu-card::before{background:var(--accent3);}
+.edu-item:nth-child(4) .edu-card::before{background:var(--muted);}
+.edu-item:hover .edu-card::before{transform:scaleX(1);}
+.edu-item:nth-child(1):hover .edu-card{border-color:rgba(232,255,0,.25);transform:translateX(6px);}
+.edu-item:nth-child(2):hover .edu-card{border-color:rgba(255,77,0,.25);transform:translateX(6px);}
+.edu-item:nth-child(3):hover .edu-card{border-color:rgba(0,207,255,.2);transform:translateX(6px);}
+.edu-item:nth-child(4):hover .edu-card{border-color:#333;transform:translateX(6px);}
+.edu-year{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+.edu-degree{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;margin-bottom:.25rem;}
+.edu-item:nth-child(1) .edu-degree{color:var(--accent);}
+.edu-item:nth-child(2) .edu-degree{color:var(--accent2);}
+.edu-item:nth-child(3) .edu-degree{color:var(--accent3);}
+.edu-item:nth-child(4) .edu-degree{color:var(--muted);}
+.edu-spec{font-size:.72rem;color:#666;margin-bottom:.8rem;}
+.edu-row{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem;}
+.edu-college{font-size:.65rem;color:var(--muted);padding:.25rem .7rem;border:1px solid var(--border);display:inline-block;font-style:italic;}
+.edu-score{font-size:.65rem;color:var(--accent);padding:.25rem .7rem;border:1px solid rgba(232,255,0,.2);display:inline-block;}
+.edu-tags{display:flex;flex-wrap:wrap;gap:.38rem;}
+.edu-tag{font-size:.6rem;padding:.2rem .6rem;background:var(--surface);border:1px solid var(--border);color:#777;transition:all .2s;}
+.edu-tag:hover{background:var(--accent);color:#000;border-color:var(--accent);}
+
+/* Future toggle */
+.future-toggle-btn{display:flex;align-items:center;gap:.8rem;background:none;border:1px dashed #2a2a2a;color:#333;font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.85rem 1.5rem;cursor:none;transition:all .3s;margin-top:2.5rem;}
+.future-toggle-btn:hover{border-color:var(--accent);color:var(--accent);}
+.future-toggle-btn .btn-icon{font-size:1.1rem;transition:transform .35s;display:inline-block;}
+.future-toggle-btn.open .btn-icon{transform:rotate(45deg);}
+.future-section{overflow:hidden;max-height:0;transition:max-height .5s cubic-bezier(.4,0,.2,1),opacity .4s ease;opacity:0;}
+.future-section.show{max-height:500px;opacity:1;margin-top:1.8rem;}
+.future-card{border:1px dashed #222;padding:2rem 2.2rem;background:linear-gradient(135deg,rgba(232,255,0,.01),transparent);position:relative;overflow:hidden;}
+.future-card::after{content:'FUTURE';position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-family:'Syne',sans-serif;font-size:5rem;font-weight:800;color:rgba(255,255,255,.015);pointer-events:none;user-select:none;}
+.future-pill{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;padding:.25rem .8rem;background:rgba(232,255,0,.05);color:rgba(232,255,0,.35);border:1px solid rgba(232,255,0,.1);display:inline-block;margin-bottom:1rem;}
+.future-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:#333;margin-bottom:.6rem;}
+.future-desc{font-size:.7rem;color:#2a2a2a;line-height:1.85;margin-bottom:1.4rem;}
+.future-fields{display:flex;flex-wrap:wrap;gap:.4rem;}
+.future-field{font-size:.62rem;padding:.2rem .62rem;border:1px dashed #242424;color:#2a2a2a;}
+
+/* SKILLS */
+#skills .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem;}
+.skill-category{border:1px solid var(--border);padding:1.7rem;transition:border-color .3s,transform .3s;position:relative;overflow:hidden;}
+.skill-category::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,255,0,.04),transparent);opacity:0;transition:opacity .3s;}
+.skill-category:hover{border-color:var(--accent);transform:translateY(-4px);}
+.skill-category:hover::after{opacity:1;}
+.skill-cat-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:1rem;padding-bottom:.65rem;border-bottom:1px solid var(--border);}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.skill-tag{font-size:.65rem;padding:.24rem .68rem;background:var(--surface);color:#999;border:1px solid var(--border);transition:all .2s;}
+.skill-tag:hover{background:var(--accent);color:#000;border-color:var(--accent);}
+
+/* PROJECTS */
+#projects .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem;}
+.project-card{border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;display:flex;flex-direction:column;gap:.85rem;}
+.project-card:hover{border-color:var(--accent);transform:translateY(-6px);}
+.project-num{font-family:'Syne',sans-serif;font-size:3.2rem;font-weight:800;color:var(--border);line-height:1;position:absolute;top:.9rem;right:1.3rem;transition:color .3s;}
+.project-card:hover .project-num{color:rgba(232,255,0,.1);}
+.project-status{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);margin-bottom:.2rem;}
+.project-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:-.02em;padding-right:3rem;}
+.project-desc{font-size:.72rem;color:var(--muted);line-height:1.85;}
+.project-stack{display:flex;flex-wrap:wrap;gap:.36rem;margin-top:auto;}
+.stack-tag{font-size:.6rem;padding:.18rem .5rem;border:1px solid var(--accent2);color:var(--accent2);text-transform:uppercase;letter-spacing:.06em;}
+.project-link{display:inline-flex;align-items:center;gap:.5rem;font-size:.65rem;color:var(--accent);text-decoration:none;text-transform:uppercase;letter-spacing:.1em;transition:gap .2s;}
+.project-link:hover{gap:.9rem;}
+
+/* ONGOING */
+#ongoing .learning-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem;}
+.learning-card{border:1px solid var(--border);padding:1.7rem;display:flex;flex-direction:column;gap:.7rem;transition:border-color .3s,transform .3s;position:relative;overflow:hidden;}
+.learning-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.learning-card:hover{border-color:rgba(232,255,0,.25);transform:translateY(-4px);}
+.learning-card:hover::before{transform:scaleX(1);}
+.learning-icon{font-size:1.4rem;}
+.learning-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;}
+.learning-desc{font-size:.7rem;color:var(--muted);line-height:1.75;}
+.progress-label{font-size:.58rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-top:.3rem;}
+.progress-bar{height:2px;background:var(--border);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.4,0,.2,1);}
+
+/* LANGUAGES */
+#languages .lang-grid{display:flex;flex-wrap:wrap;gap:1.2rem;}
+.lang-card{border:1px solid var(--border);padding:1.5rem 2rem;display:flex;align-items:center;gap:1rem;transition:border-color .3s,transform .3s;}
+.lang-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.lang-flag{font-size:1.6rem;}
+.lang-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;}
+.lang-level{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+
+/* CONTACT */
+#contact{position:relative;overflow:hidden;}
+#contact::before{content:'CONTACT';position:absolute;font-family:'Syne',sans-serif;font-size:clamp(5rem,18vw,16rem);font-weight:800;color:rgba(232,255,0,.02);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;user-select:none;}
+.contact-inner{max-width:620px;}
+.contact-email{font-family:'Syne',sans-serif;font-size:clamp(1.1rem,2.8vw,2rem);font-weight:800;letter-spacing:-.03em;color:var(--text);text-decoration:none;display:inline-block;border-bottom:2px solid var(--accent);padding-bottom:4px;margin-bottom:1rem;transition:color .2s;word-break:break-all;}
+.contact-email:hover{color:var(--accent);}
+.contact-phone{font-size:.8rem;color:var(--muted);margin-bottom:.5rem;}
+.contact-address{font-size:.72rem;color:var(--muted);line-height:1.7;margin-bottom:2rem;}
+.contact-links{display:flex;gap:1rem;flex-wrap:wrap;}
+.contact-link{display:flex;align-items:center;gap:.5rem;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:none;padding:.6rem 1.2rem;border:1px solid var(--border);transition:all .2s;}
+.contact-link:hover{color:#000;background:var(--accent);border-color:var(--accent);}
+
+footer{border-top:1px solid var(--border);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:.62rem;color:var(--muted);}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{gap:.9rem;}
+  #hero,section,footer{padding-left:1.5rem;padding-right:1.5rem;}
+  #about .about-grid{grid-template-columns:1fr;}
+  .hero-scroll{display:none;}
+  #education .edu-timeline{padding-left:1.8rem;}
+  .exp-header{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">NSR</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#ongoing">Learning</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <p class="hero-badge">Software Developer · AI/ML Engineer</p>
+  <h1 class="hero-name">
+    Niladri<br/>
+    <span class="acc">Shekhar</span><br/>
+    <span class="dim">Roy</span>
+  </h1>
+  <div class="hero-sub">
+    <p class="hero-desc">Engineering graduate in CSE with M.Tech in AI/ML (2025). Eager to build real-world solutions and grow with a reputed organisation.</p>
+    <div class="hero-divider"></div>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>M.Tech AI/ML</strong>Graduated 2025</div>
+      <div class="hero-meta-item"><strong>B.Tech CSE</strong>MAKAUT — 76%</div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">01 — About</p>
+  <h2 class="section-title reveal">Who I <span class="acc">Am</span></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm Niladri Shekhar Roy — a Software Developer and AI/ML Engineer based in Falakata, Alipurduar, West Bengal. I hold a B.Tech in Computer Science & Engineering (MAKAUT, 76%) and an M.Tech in AI/ML (2025).</p>
+      <p>I am currently learning new technologies and am eager to join a reputed company where I can utilise my skills and grow professionally. I enjoy working on intelligent systems, web applications, and anything that bridges code with real-world impact.</p>
+      <div class="about-contact-info">
+        <div class="about-contact-row"><span>📧</span><a href="mailto:nsroy9817@gmail.com">nsroy9817@gmail.com</a></div>
+        <div class="about-contact-row"><span>📞</span><a href="tel:9832958837">9832958837</a></div>
+        <div class="about-contact-row"><span>📍</span>Vivekananda Pally, Falakata, Alipurduar, WB — 735211</div>
+      </div>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-box">
+        <div class="stat-num">B.Tech</div>
+        <div class="stat-label">CSE — MAKAUT 76%</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">M.Tech</div>
+        <div class="stat-label">AI / ML — 2025</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3mo</div>
+        <div class="stat-label">Industry Experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">02 — Experience</p>
+  <h2 class="section-title reveal">Where I've <span class="acc">Worked</span></h2>
+  <div class="exp-card reveal">
+    <div class="exp-header">
+      <div>
+        <div class="exp-role">Software Developer Intern</div>
+        <div class="exp-company">Helpworx Technology Private Limited</div>
+      </div>
+      <div class="exp-duration">3 Months · Industry Level</div>
+    </div>
+    <p class="exp-desc">Gained hands-on, industry-level experience working at Helpworx Technology Private Limited. Developed practical skills in software development workflows, collaborated with a professional team, and applied academic knowledge to real-world technical challenges. This experience deepened my understanding of production-grade development and strengthened my eagerness to contribute to larger organisations.</p>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label reveal">03 — Education</p>
+  <h2 class="section-title reveal">Academic <span class="acc">Journey</span></h2>
+
+  <div class="edu-timeline">
+
+    <!-- M.Tech -->
+    <div class="edu-item reveal">
+      <div class="edu-dot"></div>
+      <div class="edu-card">
+        <div class="edu-year">2023 — 2025</div>
+        <div class="edu-degree">M.Tech — Artificial Intelligence &amp; Machine Learning</div>
+        <div class="edu-spec">Specialisation in Deep Learning &amp; Intelligent Systems</div>
+        <div class="edu-row">
+          <div class="edu-college">[ University Name ]</div>
+        </div>
+        <div class="edu-tags">
+          <span class="edu-tag">Deep Learning</span><span class="edu-tag">NLP</span>
+          <span class="edu-tag">Computer Vision</span><span class="edu-tag">PyTorch</span>
+          <span class="edu-tag">TensorFlow</span><span class="edu-tag">Research Thesis</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- B.Tech -->
+    <div class="edu-item reveal">
+      <div class="edu-dot"></div>
+      <div class="edu-card">
+        <div class="edu-year">Sept 2019 — July 2022</div>
+        <div class="edu-degree">B.Tech — Computer Science &amp; Engineering</div>
+        <div class="edu-spec">Algorithms, Systems, Software Engineering &amp; Web Development</div>
+        <div class="edu-row">
+          <div class="edu-college">Techno International Newtown, Kolkata</div>
+          <div class="edu-score">MAKAUT · 76%</div>
+        </div>
+        <div class="edu-tags">
+          <span class="edu-tag">Data Structures</span><span class="edu-tag">Algorithms</span>
+          <span class="edu-tag">OS</span><span class="edu-tag">DBMS</span>
+          <span class="edu-tag">Computer Networks</span><span class="edu-tag">OOP</span>
+          <span class="edu-tag">Web Dev</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Diploma -->
+    <div class="edu-item reveal">
+      <div class="edu-dot"></div>
+      <div class="edu-card">
+        <div class="edu-year">Aug 2016 — Jun 2019</div>
+        <div class="edu-degree">Diploma — Computer Science &amp; Technology</div>
+        <div class="edu-spec">Foundational computing, programming, and hardware concepts</div>
+        <div class="edu-row">
+          <div class="edu-college">Camellia Institute of the Polytechnic, Burdwan</div>
+          <div class="edu-score">WBSCTE · 63%</div>
+        </div>
+        <div class="edu-tags">
+          <span class="edu-tag">C Programming</span><span class="edu-tag">HTML/CSS</span>
+          <span class="edu-tag">Networking Basics</span><span class="edu-tag">Database</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10th -->
+    <div class="edu-item reveal">
+      <div class="edu-dot"></div>
+      <div class="edu-card">
+        <div class="edu-year">2014</div>
+        <div class="edu-degree">10th Standard (Secondary)</div>
+        <div class="edu-spec">West Bengal Board of Secondary Education</div>
+        <div class="edu-row">
+          <div class="edu-college">Falakata High School, Falakata</div>
+          <div class="edu-score">WBBSE · 45%</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Future Studies Toggle -->
+  <button class="future-toggle-btn reveal" id="futureToggle" onclick="toggleFuture()">
+    <span class="btn-icon">+</span>
+    <span>Continuing Studies in the Future?</span>
+  </button>
+  <div class="future-section" id="futureSection">
+    <div class="future-card">
+      <div class="future-pill">Coming Soon</div>
+      <div class="future-title">[ Future Degree / Programme ]</div>
+      <div class="future-desc">This section is reserved for Niladri's next academic chapter. Whether it's a Ph.D., a postdoctoral fellowship, or a specialised certification — update it when the time comes.</div>
+      <div class="future-fields">
+        <span class="future-field">Ph.D. in AI?</span>
+        <span class="future-field">Research Fellowship?</span>
+        <span class="future-field">Postdoc?</span>
+        <span class="future-field">To be decided...</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">04 — Skills</p>
+  <h2 class="section-title reveal">What I <span class="acc">Know</span></h2>
+  <div class="skills-grid">
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span><span class="skill-tag">PHP</span>
+        <span class="skill-tag">C</span><span class="skill-tag">C#</span>
+        <span class="skill-tag">R</span><span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">Web Development</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML</span><span class="skill-tag">CSS</span>
+        <span class="skill-tag">React.js</span><span class="skill-tag">Node.js</span>
+        <span class="skill-tag">.NET</span>
+      </div>
+    </div>
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">Database</div>
+      <div class="skill-tags">
+        <span class="skill-tag">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">AI / ML (M.Tech)</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PyTorch</span><span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">scikit-learn</span><span class="skill-tag">Deep Learning</span>
+        <span class="skill-tag">NLP</span><span class="skill-tag">Computer Vision</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">04 — Projects</p>
+  <h2 class="section-title reveal">What I've <span class="acc">Built</span></h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-status">🔧 Under Development</div>
+      <div class="project-title">Voice Recognition with AI</div>
+      <p class="project-desc">Converts physical speech to an electrical signal via microphone, processes it through an AI model to find a match, and displays the corresponding user details. Speech-to-identity recognition system.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">AI/ML</span>
+        <span class="stack-tag">Speech Processing</span>
+      </div>
+      <a href="#" class="project-link">View Project →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-status">🔧 Under Development</div>
+      <div class="project-title">Puzzleout — React Native App</div>
+      <p class="project-desc">A B2C e-commerce mobile application where clients can directly contact the Puzzleout team. Puzzleout is a student help application built to connect students with the resources and support they need.</p>
+      <div class="project-stack">
+        <span class="stack-tag">React Native</span>
+        <span class="stack-tag">Node.js</span>
+        <span class="stack-tag">MySQL</span>
+      </div>
+      <a href="#" class="project-link">View Project →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ONGOING LEARNING -->
+<section id="ongoing">
+  <p class="section-label reveal">05 — On-Going</p>
+  <h2 class="section-title reveal">Currently <span class="acc">Learning</span></h2>
+  <div class="learning-grid">
+    <div class="learning-card reveal">
+      <div class="learning-icon">🧠</div>
+      <div class="learning-title">LLMs & Generative AI</div>
+      <p class="learning-desc">Fine-tuning large language models, prompt engineering, and building RAG pipelines.</p>
+      <div class="progress-label">Progress</div>
+      <div class="progress-bar"><div class="progress-fill" data-width="0.55"></div></div>
+    </div>
+    <div class="learning-card reveal">
+      <div class="learning-icon">☁️</div>
+      <div class="learning-title">Cloud & MLOps</div>
+      <p class="learning-desc">Deploying ML models with AWS, CI/CD pipelines, and production-ready model monitoring.</p>
+      <div class="progress-label">Progress</div>
+      <div class="progress-bar"><div class="progress-fill" data-width="0.38"></div></div>
+    </div>
+    <div class="learning-card reveal">
+      <div class="learning-icon">📱</div>
+      <div class="learning-title">Mobile Development</div>
+      <p class="learning-desc">Deepening React Native skills to build full-featured cross-platform mobile apps.</p>
+      <div class="progress-label">Progress</div>
+      <div class="progress-bar"><div class="progress-fill" data-width="0.5"></div></div>
+    </div>
+    <div class="learning-card reveal">
+      <div class="learning-icon">🔗</div>
+      <div class="learning-title">System Design</div>
+      <p class="learning-desc">Studying scalable architecture patterns and distributed systems for large-scale software.</p>
+      <div class="progress-label">Progress</div>
+      <div class="progress-bar"><div class="progress-fill" data-width="0.35"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <p class="section-label reveal">06 — Languages</p>
+  <h2 class="section-title reveal">I <span class="acc">Speak</span></h2>
+  <div class="lang-grid reveal">
+    <div class="lang-card"><div class="lang-flag">🇮🇳</div><div><div class="lang-name">Bengali</div><div class="lang-level">Native</div></div></div>
+    <div class="lang-card"><div class="lang-flag">🇮🇳</div><div><div class="lang-name">Hindi</div><div class="lang-level">Fluent</div></div></div>
+    <div class="lang-card"><div class="lang-flag">🇬🇧</div><div><div class="lang-name">English</div><div class="lang-level">Professional</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal">07 — Contact</p>
+  <h2 class="section-title reveal">Let's <span class="acc">Connect</span></h2>
+  <div class="contact-inner reveal">
+    <a href="mailto:nsroy9817@gmail.com" class="contact-email">nsroy9817@gmail.com</a>
+    <div class="contact-phone">📞 9832958837</div>
+    <div class="contact-address">📍 Vivekananda Pally, Falakata, Alipurduar, West Bengal — 735211</div>
+    <div class="contact-links">
+      <a href="#" class="contact-link">⬡ GitHub</a>
+      <a href="#" class="contact-link">in LinkedIn</a>
+      <a href="mailto:nsroy9817@gmail.com" class="contact-link">✉ Email Me</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Niladri Shekhar Roy</span>
+  <span>B.Tech CSE · M.Tech AI/ML · Falakata, WB</span>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.transform = `translate(${e.clientX-5}px,${e.clientY-5}px)`;
+  ring.style.transform = `translate(${e.clientX-16}px,${e.clientY-16}px)`;
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.progress-fill').forEach(bar => {
+        const w = parseFloat(bar.dataset.width) || 0.5;
+        setTimeout(() => { bar.style.transform = `scaleX(${w})`; }, 300);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+function toggleFuture() {
+  document.getElementById('futureToggle').classList.toggle('open');
+  document.getElementById('futureSection').classList.toggle('show');
+}
+</script>
+</body>
+</html>
